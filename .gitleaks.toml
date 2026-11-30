@@ -1,0 +1,11 @@
+
+title = "DevSecOps Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow known test files"
+paths = [
+    '''README\.md$'''
+]
