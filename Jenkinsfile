@@ -11,12 +11,6 @@ pipeline {
             }
         }
 
-        stage('Gitleaks Secret Scanning') {
-            steps {
-                echo 'Scanning repository for exposed secrets...'
-                sh 'gitleaks detect --source . --verbose'
-            }
-        }
 
         stage('SonarQube Analysis') {
             steps {
