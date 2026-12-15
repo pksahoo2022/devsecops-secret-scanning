@@ -13,15 +13,18 @@ pipeline {
 
 
         stage('SonarQube Analysis') {
-            steps {
-                echo 'Starting SonarQube analysis...'
+    steps {
+        script {
+            def scannerHome = tool 'SonarScanner'
 
-                withSonarQubeEnv('SonarQube-EC2') {
-                    sh 'sonar-scanner'
-                }
+            echo 'Starting SonarQube analysis...'
+
+            withSonarQubeEnv('SonarQube-EC2') {
+                sh "${scannerHome}/bin/sonar-scanner"
             }
         }
-
+    }
+}
         stage('Quality Gate') {
             steps {
                 timeout(time: 5, unit: 'MINUTES') {
